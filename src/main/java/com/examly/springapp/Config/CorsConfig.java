@@ -14,7 +14,7 @@ public class CorsConfig {
             @Override
             public void addCorsMappings(CorsRegistry registry) {
                 registry.addMapping("/**") // applies to all endpoints
-                        .allowedOrigins("http://localhost:8081") // your React frontend origin
+                        .allowedOrigins("https://interview-scheduler-management-plum.vercel.app") // your React frontend origin
                         .allowedMethods("GET", "POST", "PUT", "DELETE", "OPTIONS") // allowed HTTP methods
                         .allowedHeaders("*") // allows all headers
                         .allowCredentials(true); // if using cookies or auth headers
