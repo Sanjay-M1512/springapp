@@ -61,13 +61,12 @@ public class UserService implements UserDetailsService {
         return repo.findByIdCustom(id);
     }
 
-    public UserEntity loginUser(String email, String password, UserEntity.Role role) {
-        UserEntity user = repo.findByEmailAndRole(email, role);
-        if (user != null && passwordEncoder.matches(password, user.getPasswordHash())) {
-            return user;
-        }
-        return null;
+    public UserEntity loginUser(String email, String password) {
+        return repo.findByEmail(email)
+                .filter(user -> passwordEncoder.matches(password, user.getPasswordHash()))
+                .orElse(null);
     }
+
 
     @Override
     public UserDetails loadUserByUsername(String email) throws UsernameNotFoundException {

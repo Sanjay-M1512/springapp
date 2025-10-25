@@ -51,22 +51,25 @@ public class UserController {
     public ResponseEntity<?> login(@RequestBody Map<String, String> loginData) {
         String email = loginData.get("email");
         String password = loginData.get("password");
-        UserEntity.Role role = UserEntity.Role.valueOf(loginData.get("role").toUpperCase());
 
-        UserEntity user = service.loginUser(email, password, role);
+        UserEntity user = service.loginUser(email, password); // ✅ no role passed now
         if (user != null) {
             String token = jwtService.generateToken(user.getEmail(), user.getRole().name());
+
             Map<String, Object> response = new HashMap<>();
             response.put("token", token);
             response.put("email", user.getEmail());
             response.put("id", user.getId());
-            response.put("role", user.getRole());
+            response.put("role", user.getRole().name());
             response.put("firstName", user.getFirstName());
             response.put("lastName", user.getLastName());
+
             return ResponseEntity.ok(response);
         } else {
-            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("Invalid credentials or role!");
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
+                    .body("Invalid email or password!");
         }
     }
+
 
 }
